@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arimis Koltuk Sistemleri | Arimis Seating Systems</title>
+<meta name="description" content="Arimis Koltuk Sistemleri — Bursa İnegöl'de traktör, biçerdöver, forklift, iş makinesi ve bahçe makineleri için koltuk, minder kiti ve kabin içi üretimi. Ürünlerinin %90'ını ihraç eder.">
+<meta property="og:title" content="Arimis Seating Systems">
+<meta property="og:description" content="Traktör, forklift, iş makinesi ve bahçe makineleri için koltuk üreticisi. Bursa, Türkiye.">
+<meta property="og:image" content="img/c/Tractor-and-Combine.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e2131e'/%3E%3Cpath d='M18 48 32 14l14 34h-8l-6-16-6 16z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4f1; --bg2:#ece8e2; --card:#ffffff; --ink:#16181c; --ink2:#4a4f57; --mute:#7d838c;
+  --line:rgba(22,24,28,.10); --accent:#e2131e; --accent2:#ff3341; --dark:#121418; --dark2:#1b1e24;
+  --radius:18px; --shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -12px rgba(0,0,0,.18);
+  --display:'Barlow Condensed',system-ui,sans-serif; --body:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-size:.95rem;display:inline-flex;align-items:center;gap:.6rem}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+h1,h2,h3{font-family:var(--display);line-height:1.02;letter-spacing:-.005em;font-weight:700;text-transform:uppercase}
+h2{font-size:clamp(2.2rem,5vw,3.6rem);margin:.6rem 0 1rem}
+.lead{color:var(--ink2);font-size:1.08rem;max-width:62ch}
+section{padding:clamp(72px,10vw,128px) 0}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;transition:transform .2s,background .2s,box-shadow .2s}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px -10px rgba(226,19,30,.7)}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn svg{width:18px;height:18px}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s,padding .3s;padding:18px 0}
+.nav.solid{background:rgba(18,20,24,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:10px 0;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:.65rem;color:#fff}
+.logo-mark{width:40px;height:40px;border-radius:11px;background:var(--accent);display:grid;place-items:center}
+.logo-mark svg{width:22px;height:22px}
+.logo b{font-family:var(--display);font-size:1.6rem;letter-spacing:.08em;line-height:1}
+.logo small{display:block;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;opacity:.65;font-weight:600}
+.menu{display:flex;align-items:center;gap:30px;color:rgba(255,255,255,.82);font-weight:600;font-size:.92rem}
+.menu a:hover{color:#fff}
+.nav-r{display:flex;align-items:center;gap:12px}
+.lang{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:3px}
+.lang button{color:rgba(255,255,255,.7);font-weight:700;font-size:.78rem;padding:.35rem .7rem;border-radius:999px}
+.lang button.on{background:#fff;color:var(--ink)}
+.burger{display:none;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.1);place-items:center;color:#fff}
+.burger svg{width:22px}
+.nav .btn{padding:.7rem 1.15rem}
+@media(max-width:960px){
+  .menu{position:fixed;inset:64px 16px auto;flex-direction:column;align-items:stretch;gap:0;background:var(--dark2);border-radius:16px;padding:8px;box-shadow:var(--shadow);transform:translateY(-12px);opacity:0;pointer-events:none;transition:.25s}
+  .menu.open{transform:none;opacity:1;pointer-events:auto}
+  .menu a{padding:14px 16px;border-radius:10px}
+  .menu a:hover{background:rgba(255,255,255,.06)}
+  .burger{display:grid}
+  .nav .btn{display:none}
+}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--dark);overflow:hidden;padding:140px 0 56px}
+.hero-bg{position:absolute;inset:0;background:url(img/c/Tractor-and-Combine.jpg) center/cover no-repeat;transform:scale(1.08);animation:zoom 18s ease-out forwards;opacity:.55}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 80% 10%,transparent 0%,rgba(18,20,24,.55) 55%,rgba(18,20,24,.95) 100%),linear-gradient(180deg,rgba(18,20,24,.6),transparent 30%,rgba(18,20,24,.92))}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(3rem,9.5vw,7.6rem);font-weight:800;max-width:14ch;margin:1.2rem 0 1.4rem}
+.hero h1 em{font-style:normal;color:var(--accent2)}
+.hero .lead{color:rgba(255,255,255,.78);font-size:clamp(1rem,1.6vw,1.2rem)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:2rem 0 3.5rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.14)}
+.stat{padding:22px 20px 4px 0}
+.stat+.stat{padding-left:20px;border-left:1px solid rgba(255,255,255,.14)}
+.stat b{font-family:var(--display);font-size:clamp(2.2rem,4.5vw,3.4rem);font-weight:700;line-height:1;display:block}
+.stat>span{color:rgba(255,255,255,.62);font-size:.86rem;font-weight:500}
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){padding-left:0;border-left:0}.stat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}}
+
+/* MARQUEE */
+.marquee{background:var(--accent);color:#fff;overflow:hidden;padding:16px 0;font-family:var(--display);font-weight:600;font-size:1.3rem;letter-spacing:.08em;text-transform:uppercase}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:mq 45s linear infinite}
+.marquee-track span{display:flex;align-items:center;gap:44px;white-space:nowrap}
+.marquee-track span::after{content:"✦";opacity:.6;font-size:.9rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* CATEGORIES */
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cat{position:relative;border-radius:var(--radius);overflow:hidden;min-height:340px;color:#fff;display:flex;align-items:flex-end;padding:24px;background:var(--dark2);isolation:isolate;grid-column:span 2;cursor:pointer}
+.cat:nth-child(1),.cat:nth-child(2){grid-column:span 3;min-height:420px}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.cat::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(10,11,14,.88))}
+.cat:hover img{transform:scale(1.06)}
+.cat h3{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+.cat p{color:rgba(255,255,255,.72);font-size:.92rem;margin-top:.3rem}
+.cat .count{position:absolute;top:20px;left:20px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:.3rem .8rem;font-size:.78rem;font-weight:700}
+.cat .arr{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transform:rotate(-45deg);transition:.3s}
+.cat:hover .arr{transform:none;background:var(--accent);color:#fff}
+.cat .arr svg{width:18px}
+@media(max-width:960px){.cats{grid-template-columns:1fr 1fr}.cat,.cat:nth-child(1),.cat:nth-child(2){grid-column:span 1;min-height:280px}}
+@media(max-width:560px){.cats{grid-template-columns:1fr}}
+
+/* ABOUT */
+.about{background:var(--dark);color:#fff}
+.about .lead{color:rgba(255,255,255,.7)}
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,6vw,90px);align-items:center}
+.about-visual{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden}
+.about-visual img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:20px;bottom:20px;right:20px;background:rgba(18,20,24,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px 20px;display:flex;gap:16px;align-items:center}
+.badge b{font-family:var(--display);font-size:2.6rem;color:var(--accent2);line-height:1}
+.badge span{font-size:.88rem;color:rgba(255,255,255,.8)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:2rem}
+.feat div{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px;background:rgba(255,255,255,.03)}
+.feat h4{font-size:1rem;margin:.6rem 0 .25rem}
+.feat p{font-size:.86rem;color:rgba(255,255,255,.6)}
+.ico{width:38px;height:38px;border-radius:10px;background:rgba(255,51,65,.14);color:var(--accent2);display:grid;place-items:center}
+.ico svg{width:20px}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}.about-visual{aspect-ratio:16/11}}
+@media(max-width:480px){.feat{grid-template-columns:1fr}}
+
+/* PRODUCTS */
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:28px;position:sticky;top:64px;z-index:20;background:var(--bg);padding:12px 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:100%;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;padding:.6rem 1.05rem;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:.88rem;color:var(--ink2);transition:.2s}
+.tab:hover{border-color:var(--ink)}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab i{font-style:normal;opacity:.55;margin-left:.35rem;font-size:.78rem}
+.search{position:relative;flex:0 1 280px}
+.search input{width:100%;padding:.75rem 1rem .75rem 2.6rem;border-radius:999px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:.92rem;color:var(--ink)}
+.search input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.search svg{position:absolute;left:.95rem;top:50%;transform:translateY(-50%);width:17px;color:var(--mute)}
+@media(max-width:700px){.search{flex:1 1 100%}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.pc{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line);transition:transform .25s,box-shadow .25s;text-align:left;display:flex;flex-direction:column}
+.pc:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.pc .ph{aspect-ratio:1;background:#fff;display:grid;place-items:center;padding:14px;position:relative}
+.pc .ph img{width:100%;height:100%;object-fit:contain;transition:transform .4s}
+.pc:hover .ph img{transform:scale(1.05)}
+.pc .ph .ph-fb{color:#c9c4bc;width:44%}
+.pc .meta{padding:12px 14px 14px;border-top:1px solid var(--line)}
+.pc .meta small{color:var(--accent);font-weight:700;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.pc .meta b{display:block;font-family:var(--display);font-size:1.18rem;font-weight:600;letter-spacing:.02em;line-height:1.15;margin-top:2px;word-break:break-word}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
+.more{display:flex;justify-content:center;margin-top:32px}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#000;transform:translateY(-2px)}
+.empty{text-align:center;color:var(--mute);padding:48px 0;grid-column:1/-1}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(10,11,14,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:.25s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-box{background:var(--card);border-radius:22px;max-width:820px;width:100%;display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden;transform:translateY(16px) scale(.98);transition:.3s;max-height:calc(100svh - 32px)}
+.modal.open .modal-box{transform:none}
+.modal-img{background:#fff;padding:28px;display:grid;place-items:center;border-right:1px solid var(--line)}
+.modal-img img{max-height:420px;object-fit:contain}
+.modal-txt{padding:32px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:auto}
+.modal-txt h3{font-size:2.4rem}
+.modal-txt ul{list-style:none;display:grid;gap:8px;font-size:.92rem;color:var(--ink2)}
+.modal-txt li{display:flex;gap:10px}
+.modal-txt li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:.6em}
+.x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:var(--bg2);display:grid;place-items:center}
+.x svg{width:18px}
+@media(max-width:700px){.modal-box{grid-template-columns:1fr}.modal-img{border-right:0;border-bottom:1px solid var(--line);padding:20px}.modal-img img{max-height:240px}}
+
+/* VALUES */
+.values{background:var(--bg2)}
+.vgrid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:16px}
+.vcard{background:var(--card);border-radius:var(--radius);padding:32px;border:1px solid var(--line)}
+.vcard.dark{background:var(--dark);color:#fff;border:0}
+.vcard h3{font-size:1.9rem;margin:1rem 0 .7rem}
+.vcard p{color:var(--ink2);font-size:.96rem}
+.vcard.dark p,.vcard.dark li{color:rgba(255,255,255,.7)}
+.vcard ul{list-style:none;display:grid;gap:10px;font-size:.92rem;margin-top:.4rem}
+.vcard li{display:flex;gap:10px}
+.vcard li svg{flex:none;width:18px;color:var(--accent2);margin-top:.2em}
+.num{font-family:var(--display);font-weight:700;font-size:1rem;color:var(--accent);letter-spacing:.1em}
+@media(max-width:960px){.vgrid{grid-template-columns:1fr}}
+
+/* EXPORT */
+.export-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(32px,6vw,80px);align-items:center}
+.ring{position:relative;aspect-ratio:1;max-width:400px;width:100%;margin-inline:auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring b{font-family:var(--display);font-size:clamp(4rem,10vw,6.5rem);line-height:.9;display:block}
+.ring span{color:var(--ink2);font-weight:600;font-size:.95rem}
+.countries{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.6rem}
+.countries span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;font-size:.88rem;font-weight:600;display:flex;gap:.45rem;align-items:center}
+@media(max-width:860px){.export-grid{grid-template-columns:1fr}.ring{max-width:280px}}
+
+/* CTA */
+.cta{padding:0 0 clamp(72px,10vw,128px)}
+.cta-box{position:relative;border-radius:28px;overflow:hidden;background:var(--accent);color:#fff;padding:clamp(36px,6vw,72px);display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;isolation:isolate}
+.cta-box::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 2px,transparent 2px 22px)}
+.cta-box h2{margin:0;max-width:16ch}
+.cta-box p{color:rgba(255,255,255,.85);margin-top:.6rem;max-width:48ch}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{transform:translateY(-2px)}
+
+/* CONTACT */
+.contact{background:var(--dark);color:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,64px)}
+.info{display:grid;gap:12px;margin:2rem 0}
+.info a,.info div{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);transition:.2s}
+.info a:hover{background:rgba(255,255,255,.08)}
+.info small{display:block;color:rgba(255,255,255,.5);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.info b{font-weight:600}
+.map{border-radius:16px;overflow:hidden;height:220px;border:1px solid rgba(255,255,255,.08)}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+form{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(24px,4vw,40px);display:grid;gap:14px;align-content:start}
+form h3{font-size:2rem}
+form p{color:var(--ink2);font-size:.92rem;margin-top:-6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-size:.82rem;font-weight:700;color:var(--ink2)}
+input,textarea,select{font:inherit;font-size:.95rem;padding:.85rem 1rem;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;background:#fff}
+textarea{min-height:130px;resize:vertical}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+
+footer{background:#0c0d10;color:rgba(255,255,255,.55);padding:40px 0;font-size:.86rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer a:hover{color:#fff}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:56px;height:56px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(226,19,30,.7);transition:transform .2s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:24px}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Arimis">
+      <img src="img/c/logo.png" alt="Arimis Seating Systems" width="170" height="48" style="height:44px;width:auto">
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#urunler" data-i18n="nav.products">Ürünler</a>
+      <a href="#hakkimizda" data-i18n="nav.about">Hakkımızda</a>
+      <a href="#kalite" data-i18n="nav.quality">Kalite</a>
+      <a href="#ihracat" data-i18n="nav.export">İhracat</a>
+      <a href="#iletisim" data-i18n="nav.contact">İletişim</a>
+    </nav>
+    <div class="nav-r">
+      <div class="lang" role="group" aria-label="Dil / Language">
+        <button data-lang="tr" class="on">TR</button><button data-lang="en">EN</button>
+      </div>
+      <a href="#iletisim" class="btn btn-primary" data-i18n="cta.quote">Teklif Al</a>
+      <button class="burger" id="burger" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="hero.eyebrow">Bursa'dan dünyaya · 2015'ten beri</span>
+    <h1 data-i18n-html="hero.title">Her saha için <em>konforlu</em> koltuk.</h1>
+    <p class="lead" data-i18n="hero.lead">Traktör, biçerdöver, forklift, iş makinesi ve bahçe makineleri için pnömatik, mekanik, çelik ve plastik kalıp koltuklar. İnegöl'deki modern tesisimizden 18'den fazla ülkeye.</p>
+    <div class="hero-cta">
+      <a href="#urunler" class="btn btn-primary"><span data-i18n="hero.cta1">Ürünleri İncele</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#iletisim" class="btn btn-ghost" data-i18n="hero.cta2">Bize Ulaşın</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b><span data-count="90">0</span>%</b><span data-i18n="stat.export">İhracat oranı</span></div>
+      <div class="stat"><b><span data-count="18">0</span>+</b><span data-i18n="stat.countries">İhracat yapılan ülke</span></div>
+      <div class="stat"><b><span data-count="270">0</span>+</b><span data-i18n="stat.products">Ürün modeli</span></div>
+      <div class="stat"><b>ISO</b><span data-i18n="stat.iso">9001 &amp; CE sertifikalı</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>
+
+<section id="kategoriler">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div>
+        <span class="eyebrow" data-i18n="cats.eyebrow">Ürün grupları</span>
+        <h2 data-i18n="cats.title">Altı kategori, tek kaynak</h2>
+      </div>
+      <p class="lead" data-i18n="cats.lead">Vinil, kumaş veya dikişli kaplama seçenekleriyle; ihtiyacınız olan tüm koltuk çözümleri için eksiksiz kaynak olmayı hedefliyoruz.</p>
+    </div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="about" id="hakkimizda">
+  <div class="wrap about-grid">
+    <div class="about-visual reveal">
+      <img src="img/c/Forklift.jpg" alt="Arimis forklift koltuğu" loading="lazy">
+      <div class="badge"><b>2015</b><span data-i18n="about.badge">Bursa İnegöl Hamzabey OSB'deki yeni fabrikamız Ekim 2015'te açıldı.</span></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="about.eyebrow">Hakkımızda</span>
+      <h2 data-i18n="about.title">Modern tesis, uluslararası tecrübe</h2>
+      <p class="lead" data-i18n="about.p1">Arimis Koltuk; tarım traktörleri ve biçerdöverler, iş makineleri, bahçe bakım makineleri ve forkliftler için her tipte koltuk üreten modern bir tesistir.</p>
+      <p class="lead" style="margin-top:1rem" data-i18n="about.p2">Yurt içi ve yurt dışı tecrübemiz ve iş bilgimiz sayesinde koltuk pazarında aranan bir marka haline geldik. Ürünlerimizin %90'ını ihraç ediyoruz.</p>
+      <div class="feat">
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M12 16v6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6"/></svg></span><h4 data-i18n="f1.t">Pnömatik &amp; mekanik</h4><p data-i18n="f1.d">Hava ve mekanik süspansiyonlu koltuk sistemleri.</p></div>
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></span><h4 data-i18n="f2.t">Çelik &amp; plastik kalıp</h4><p data-i18n="f2.d">Pan model, çelik ve plastik kalıp gövdeler.</p></div>
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M7 4h13v13"/></svg></span><h4 data-i18n="f3.t">Kaplama seçenekleri</h4><p data-i18n="f3.d">Vinil, kumaş ve dikişli özel kaplamalar.</p></div>
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h4 data-i18n="f4.t">Satış sonrası destek</h4><p data-i18n="f4.d">Yedek parça ve eksiksiz servis desteği.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="urunler">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div>
+        <span class="eyebrow" data-i18n="prod.eyebrow">Ürün kataloğu</span>
+        <h2 data-i18n="prod.title">Modelleri keşfedin</h2>
+      </div>
+      <p class="lead" data-i18n="prod.lead">Bir ürüne tıklayarak detayını görün ve doğrudan teklif isteyin.</p>
+    </div>
+    <div class="toolbar">
+      <div class="tabs" id="tabs"></div>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Model kodu ara…" data-i18n-ph="prod.search" aria-label="Ara"></label>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="more"><button class="btn btn-dark" id="more" data-i18n="prod.more">Daha fazla göster</button></div>
+  </div>
+</section>
+
+<section class="values" id="kalite">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div>
+        <span class="eyebrow" data-i18n="val.eyebrow">Değerlerimiz</span>
+        <h2 data-i18n="val.title">Kalite, hizmet ve fiyat dengesi</h2>
+      </div>
+    </div>
+    <div class="vgrid">
+      <div class="vcard reveal"><span class="num">01 —</span><h3 data-i18n="mis.t">Misyonumuz</h3><p data-i18n="mis.d">Traktör, forklift, çeşitli iş makineleri ve koltuk mekanizmalarında; müşteri beklenti ve ihtiyaçlarına yönelik kalite ve fiyat dengesi açısından en iyi ürün ve hizmeti sunmak.</p></div>
+      <div class="vcard reveal"><span class="num">02 —</span><h3 data-i18n="vis.t">Vizyonumuz</h3><p data-i18n="vis.d">Ürünlerimizin hizmet, kalite ve fiyat dengesiyle %100 müşteri memnuniyeti sağlayarak sektörümüzde akla gelen ilk firma olmak.</p></div>
+      <div class="vcard dark reveal"><span class="num">03 —</span><h3 data-i18n="q.t">Kalite Politikamız</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="q.1">ISO 9001 gerekliliklerini karşılayacak şekilde kalite yönetim sistemini sürekli geliştirmek</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="q.2">İş süreçlerini gözden geçirerek ürün ve çalışan performansı için önleyici yaklaşımlar belirlemek</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="q.3">Sürekli iyileştirme felsefesiyle tüm süreçleri uluslararası rekabet seviyesine taşımak</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span data-i18n="q.4">Çevre ve İş Sağlığı ve Güvenliği yönetim sistemleriyle entegre, örnek bir işletme olmak</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ihracat">
+  <div class="wrap export-grid">
+    <div class="ring reveal">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--bg2)" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset 2s cubic-bezier(.2,.7,.2,1)"/></svg>
+      <div class="c"><div><b>%90</b><span data-i18n="exp.ring">ihracat</span></div></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="exp.eyebrow">Küresel erişim</span>
+      <h2 data-i18n="exp.title">Dört kıtada güvenilen tedarikçi</h2>
+      <p class="lead" data-i18n="exp.lead">Kuzey Amerika'dan Avrupa'ya, Güney Afrika'dan Avustralya'ya; dünyanın önde gelen makine pazarlarındaki müşterilere düzenli tedarik sağlıyoruz.</p>
+      <div class="countries" id="countries"></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div>
+        <h2 data-i18n="cta.title">Projeniz için doğru koltuğu bulalım</h2>
+        <p data-i18n="cta.lead">Teknik çizimler, özel kaplama ve OEM talepleriniz için satış ekibimizle iletişime geçin.</p>
+      </div>
+      <a href="#iletisim" class="btn btn-white" data-i18n="cta.btn">Teklif İste</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="iletisim">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="con.eyebrow">İletişim</span>
+      <h2 data-i18n="con.title">Bize ulaşın</h2>
+      <div class="info">
+        <a href="https://maps.google.com/?q=Arimis+Koltuk+Hamzabey+OSB+İnegöl+Bursa" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small data-i18n="con.addr">Adres</small><b>Hamzabey OSB 3. Cad. No:16<br>İnegöl / Bursa, Türkiye</b></span></a>
+        <a href="tel:+902244842654"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small data-i18n="con.tel">Telefon</small><b>+90 224 484 26 54</b></span></a>
+        <a href="mailto:sales@arimisseat.com"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><span><small data-i18n="con.mail">E-posta</small><b>sales@arimisseat.com</b></span></a>
+      </div>
+      <div class="map"><iframe title="Harita" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Hamzabey%20OSB%2C%20%C4%B0neg%C3%B6l%2C%20Bursa&z=14&output=embed"></iframe></div>
+    </div>
+    <form id="form" class="reveal">
+      <h3 data-i18n="form.t">Teklif formu</h3>
+      <p data-i18n="form.d">Formu doldurun, e-posta uygulamanız hazır mesajla açılsın.</p>
+      <div class="row">
+        <label><span data-i18n="form.name">Ad Soyad</span><input name="name" required autocomplete="name"></label>
+        <label><span data-i18n="form.company">Firma</span><input name="company" autocomplete="organization"></label>
+      </div>
+      <div class="row">
+        <label><span data-i18n="form.email">E-posta</span><input name="email" type="email" required autocomplete="email"></label>
+        <label><span data-i18n="form.phone">Telefon</span><input name="phone" type="tel" autocomplete="tel"></label>
+      </div>
+      <label><span data-i18n="form.subject">Konu</span><input name="subject" id="subject"></label>
+      <label><span data-i18n="form.msg">Mesajınız</span><textarea name="msg" required></textarea></label>
+      <button class="btn btn-primary" type="submit" style="justify-self:start"><span data-i18n="form.send">Gönder</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Arimis Koltuk Sistemleri · <span data-i18n="foot">Tüm hakları saklıdır.</span></span>
+    <nav><a href="#urunler" data-i18n="nav.products">Ürünler</a><a href="#hakkimizda" data-i18n="nav.about">Hakkımızda</a><a href="#kalite" data-i18n="nav.quality">Kalite</a><a href="#iletisim" data-i18n="nav.contact">İletişim</a></nav>
+  </div>
+</footer>
+
+<a class="wa" href="tel:+902244842654" aria-label="Ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-img"><img id="mImg" alt=""></div>
+    <div class="modal-txt">
+      <button class="x" id="mX" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <span class="eyebrow" id="mCat"></span>
+      <h3 id="mName"></h3>
+      <ul><li data-i18n="m.1">Vinil, kumaş veya dikişli kaplama</li><li data-i18n="m.2">CE sertifikalı üretim</li><li data-i18n="m.3">Teknik çizim talep üzerine</li></ul>
+      <a href="#iletisim" class="btn btn-primary" id="mQuote" style="justify-self:start;margin-top:auto" data-i18n="m.btn">Bu ürün için teklif iste</a>
+    </div>
+  </div>
+</div>
+
+<script src="products.js"></script>
+<script>
+const CATS=[
+ {k:'tractor',img:'Tractor-and-Combine.jpg',tr:['Traktör & Biçerdöver','Tarım makineleri için koltuklar'],en:['Tractor & Combine','Seats for agricultural machinery']},
+ {k:'forklift',img:'Forklift.jpg',tr:['Forklift & Endüstriyel','Forklift ve iş makinesi koltukları'],en:['Forklift & Industrial','Forklift and construction seats']},
+ {k:'lawn-garden',img:'Lawn-and-Garden.jpg',tr:['Bahçe Bakım','Çim biçme ve bahçe makineleri'],en:['Lawn & Garden','Mowers and garden machinery']},
+ {k:'cushion-kits',img:'Cushions.jpg',tr:['Minder Kitleri','Yenileme ve yedek minder setleri'],en:['Cushion Kits','Replacement cushion sets']},
+ {k:'spare-part',img:'Misc.jpg',tr:['Yedek Parça','Kolçak, süspansiyon ve aksesuar'],en:['Misc & Spare Parts','Armrests, suspensions, accessories']},
+ {k:'cab-interiors',img:'Cab-Interiors.jpg',tr:['Kabin İçi','Kabin döşeme ve kaplamaları'],en:['Cab Interiors','Cab trims and upholstery']}
+];
+const COUNTRIES=[['🇺🇸','ABD','United States'],['🇨🇦','Kanada','Canada'],['🇲🇽','Meksika','Mexico'],['🇮🇹','İtalya','Italy'],['🇪🇸','İspanya','Spain'],['🇫🇷','Fransa','France'],['🇮🇪','İrlanda','Ireland'],['🇩🇪','Almanya','Germany'],['🇳🇱','Hollanda','Netherlands'],['🇬🇷','Yunanistan','Greece'],['🇧🇬','Bulgaristan','Bulgaria'],['🇬🇧','Birleşik Krallık','United Kingdom'],['🇦🇹','Avusturya','Austria'],['🇵🇱','Polonya','Poland'],['🇿🇦','Güney Afrika','South Africa'],['🇹🇭','Tayland','Thailand'],['🇳🇿','Yeni Zelanda','New Zealand'],['🇦🇺','Avustralya','Australia']];
+const EN={
+ 'tag':'Seating Systems','nav.products':'Products','nav.about':'About','nav.quality':'Quality','nav.export':'Export','nav.contact':'Contact','cta.quote':'Get a Quote',
+ 'hero.eyebrow':'From Bursa to the world · since 2015','hero.title':'Comfortable seats for <em>every</em> field.','hero.lead':'Pneumatic, mechanical, steel and plastic mould seats for tractors, combines, forklifts, construction and garden machinery. From our modern plant in İnegöl to 18+ countries.','hero.cta1':'Explore Products','hero.cta2':'Contact Us',
+ 'stat.export':'Export share','stat.countries':'Export countries','stat.products':'Product models','stat.iso':'9001 & CE certified',
+ 'cats.eyebrow':'Product groups','cats.title':'Six categories, one source','cats.lead':'With vinyl, cloth or stitched finishes, we strive to be the complete source for all your seating needs.',
+ 'about.badge':'Our brand-new factory in Hamzabey OSB, İnegöl, Bursa opened in October 2015.','about.eyebrow':'About us','about.title':'Modern plant, international experience','about.p1':'Arimis Seating is a modern facility producing seats for all types of agricultural tractors and combines, construction equipment, lawn & garden machinery and forklifts.','about.p2':'Thanks to our domestic and international experience and know-how, we have become a sought-after brand in the seating market. We export 90% of our products.',
+ 'f1.t':'Pneumatic & mechanical','f1.d':'Air and mechanical suspension seat systems.','f2.t':'Steel & plastic mould','f2.d':'Pan model, steel and plastic mould shells.','f3.t':'Finish options','f3.d':'Vinyl, cloth and custom stitched covers.','f4.t':'After-sales support','f4.d':'Spare parts and complete service support.',
+ 'prod.eyebrow':'Product catalog','prod.title':'Explore the models','prod.lead':'Tap a product to see details and request a quote directly.','prod.search':'Search model code…','prod.more':'Show more','prod.all':'All','prod.none':'No products match your search.',
+ 'val.eyebrow':'Our values','val.title':'Balance of quality, service and price','mis.t':'Our Mission','mis.d':'To provide the best product and service in terms of quality and price balance for customer expectations and needs in tractors, forklifts, construction equipment and seat mechanisms.','vis.t':'Our Vision','vis.d':'To be the first company that comes to mind in our sector by providing 100% customer satisfaction through the balance of service, quality and price.','q.t':'Quality Policy','q.1':'Continuously improve our quality management system to meet ISO 9001 requirements','q.2':'Define preventive approaches to improve product and employee performance by reviewing processes','q.3':'Raise all processes to an internationally competitive level through continuous improvement','q.4':'Be an exemplary business integrated with Environmental and Occupational Health & Safety systems',
+ 'exp.ring':'export','exp.eyebrow':'Global reach','exp.title':'A trusted supplier on four continents','exp.lead':'From North America to Europe, South Africa to Australia, we regularly supply customers in the world\'s leading machinery markets.',
+ 'cta.title':'Let\'s find the right seat for your project','cta.lead':'Contact our sales team for technical drawings, custom upholstery and OEM requests.','cta.btn':'Request a Quote',
+ 'con.eyebrow':'Contact','con.title':'Get in touch','con.addr':'Address','con.tel':'Phone','con.mail':'Email',
+ 'form.t':'Quote form','form.d':'Fill in the form and your email app will open with the message ready.','form.name':'Full name','form.company':'Company','form.email':'Email','form.phone':'Phone','form.subject':'Subject','form.msg':'Your message','form.send':'Send',
+ 'foot':'All rights reserved.','m.1':'Vinyl, cloth or stitched finish','m.2':'CE certified production','m.3':'Technical drawing on request','m.btn':'Request a quote for this product'
+};
+const TR={};document.querySelectorAll('[data-i18n]').forEach(e=>TR[e.dataset.i18n]=e.innerHTML);document.querySelectorAll('[data-i18n-html]').forEach(e=>TR[e.dataset.i18nHtml]=e.innerHTML);document.querySelectorAll('[data-i18n-ph]').forEach(e=>TR[e.dataset.i18nPh]=e.placeholder);
+Object.assign(TR,{'prod.all':'Tümü','prod.none':'Aramanızla eşleşen ürün bulunamadı.'});
+let lang=null;try{lang=localStorage.getItem('arimis-lang')}catch(e){}if(lang!=='tr'&&lang!=='en')lang='tr';
+const t=k=>(lang==='en'?EN:TR)[k]??TR[k]??k;
+const catName=k=>{const c=CATS.find(c=>c.k===k);return c?c[lang][0]:k};
+const $=s=>document.querySelector(s);
+const FB='<svg class="ph-fb" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10h22a4 4 0 0 1 4 4v20H18V14a4 4 0 0 1 2-4z"/><path d="M14 34h36l-2 8H16z"/><path d="M32 42v10M22 54h20"/></svg>';
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(e=>e.innerHTML=t(e.dataset.i18n));
+  document.querySelectorAll('[data-i18n-html]').forEach(e=>e.innerHTML=t(e.dataset.i18nHtml));
+  document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  renderCats();renderTabs();renderGrid();renderCountries();
+}
+function renderCats(){
+  $('#cats').innerHTML=CATS.map(c=>{const n=PRODUCTS.filter(p=>p.c===c.k).length;return `<a class="cat reveal in" href="#urunler" data-k="${c.k}"><img src="img/c/${c.img}" alt="" loading="lazy"><span class="count">${n} ${lang==='en'?'models':'model'}</span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div><h3>${c[lang][0]}</h3><p>${c[lang][1]}</p></div></a>`}).join('');
+  document.querySelectorAll('.cat').forEach(a=>a.onclick=()=>{cur=a.dataset.k;shown=PAGE;renderTabs();renderGrid()});
+}
+let cur='all',shown=0;const PAGE=24;
+function renderTabs(){
+  const all=[{k:'all',n:t('prod.all'),c:UNIQ.length},...CATS.map(c=>({k:c.k,n:c[lang][0],c:PRODUCTS.filter(p=>p.c===c.k).length}))];
+  $('#tabs').innerHTML=all.map(x=>`<button class="tab ${x.k===cur?'on':''}" data-k="${x.k}">${x.n}<i>${x.c}</i></button>`).join('');
+  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=b.dataset.k;shown=PAGE;renderTabs();renderGrid()});
+}
+const seen=new Set(),UNIQ=PRODUCTS.filter(p=>!seen.has(p.n)&&seen.add(p.n));
+function list(){const q=$('#q').value.trim().toLowerCase().replace(/[\s\-\/]/g,'');return (cur==='all'?UNIQ:PRODUCTS).filter(p=>(cur==='all'||p.c===cur)&&(!q||p.n.toLowerCase().replace(/[\s\-\/]/g,'').includes(q)))}
+function renderGrid(){
+  if(!shown)shown=PAGE;const L=list();
+  $('#grid').innerHTML=L.length?L.slice(0,shown).map((p,i)=>`<button class="pc" data-i="${PRODUCTS.indexOf(p)}"><div class="ph">${p.i?`<img src="img/p/${p.i}" alt="${p.n}" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(FB))">`:FB}</div><div class="meta"><small>${catName(p.c)}</small><b>${p.n}</b></div></button>`).join(''):`<p class="empty">${t('prod.none')}</p>`;
+  $('#more').style.display=L.length>shown?'':'none';
+  document.querySelectorAll('.pc').forEach(b=>b.onclick=()=>openModal(PRODUCTS[b.dataset.i]));
+}
+function renderCountries(){$('#countries').innerHTML=COUNTRIES.map(c=>`<span>${c[0]} ${lang==='en'?c[2]:c[1]}</span>`).join('');const m=COUNTRIES.map(c=>`<span>${lang==='en'?c[2]:c[1]}</span>`).join('');$('#mq').innerHTML=m+m}
+$('#more').onclick=()=>{shown+=PAGE;renderGrid()};
+$('#q').oninput=()=>{shown=PAGE;renderGrid()};
+let curP;
+function openModal(p){curP=p;const mi=$('#mImg');mi.style.visibility=p.i?'':'hidden';mi.onerror=function(){this.onerror=null;this.src='img/p/'+p.i};mi.src=p.i?'img/full/'+p.i:'';$('#mImg').alt=p.n;$('#mCat').textContent=catName(p.c);$('#mName').textContent=p.n;$('#modal').classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(){$('#modal').classList.remove('open');document.body.style.overflow=''}
+$('#mX').onclick=closeModal;$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};addEventListener('keydown',e=>e.key==='Escape'&&closeModal());
+$('#mQuote').onclick=()=>{closeModal();$('#subject').value=(lang==='en'?'Quote request: ':'Teklif talebi: ')+curP.n};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('arimis-lang',lang)}catch(e){}applyLang()});
+$('#burger').onclick=()=>$('#menu').classList.toggle('open');document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>$('#menu').classList.remove('open'));
+const nav=$('#nav');const onS=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+$('#form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const body=`${f.get('msg')}\n\n—\n${f.get('name')}\n${f.get('company')||''}\n${f.get('email')}\n${f.get('phone')||''}`;location.href=`mailto:sales@arimisseat.com?subject=${encodeURIComponent(f.get('subject')||(lang==='en'?'Website enquiry':'Web sitesi talebi'))}&body=${encodeURIComponent(body)}`};
+$('#yr').textContent=new Date().getFullYear();
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.classList.contains('ring'))$('#arc').style.strokeDashoffset=326.7*(1-.9)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,t0=performance.now();const step=n=>{const k=Math.min(1,(n-t0)/1600);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};setTimeout(()=>requestAnimationFrame(step),400)});
+applyLang();
+</script>
+</body>
+</html>
